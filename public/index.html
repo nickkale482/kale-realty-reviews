@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="See what clients say about Kale Realty — Chicago's agent-first brokerage. 4.7 stars across 699 Google reviews.">
-<title>Kale Realty Reviews — Chicago Real Estate</title>
+<meta name="description" content="Read 699 verified Google reviews of Kale Realty, Chicago's highest-rated 100% commission real estate brokerage. Family-owned since 2007. 700+ agents. Voted Chicago's top workplace by the Chicago Tribune 10+ years.">
+<title>Kale Realty Reviews — Chicago's Top-Rated 100% Commission Brokerage | 699 Google Reviews | 4.7 Stars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
@@ -343,6 +343,82 @@
   footer a:hover { text-decoration: underline; }
   .footer-divider { margin: 0.5rem auto; opacity: 0.2; border: none; border-top: 1px solid #fff; max-width: 200px; }
 
+  /* ── About ── */
+  .about-section {
+    background: var(--cream-dark);
+    padding: 5rem 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .about-inner h2 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    color: var(--green-dark);
+    letter-spacing: -0.3px;
+    margin-bottom: 1.5rem;
+  }
+  .about-inner p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--muted);
+  }
+
+  /* ── FAQ ── */
+  .faq-section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+  .faq-section .section-heading { margin-bottom: 2rem; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  details.faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--green-dark);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after {
+    content: '+';
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  details.faq-item[open] summary::after { transform: rotate(45deg); }
+  details.faq-item summary:hover { background: var(--cream); }
+  .faq-answer {
+    padding: 0 1.4rem 1.2rem;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .faq-answer a { color: var(--green-mid); font-weight: 600; text-decoration: none; }
+  .faq-answer a:hover { text-decoration: underline; }
+
   @media (max-width: 600px) {
     .topbar { flex-direction: column; gap: 0.5rem; text-align: center; }
     .reviews-grid { grid-template-columns: 1fr; }
@@ -388,6 +464,66 @@
   </div>
   <div class="reviews-grid" id="reviews-grid">
     <div class="reviews-loading">Loading reviews&#8230;</div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about-section">
+  <div class="about-inner">
+    <div class="section-label">About Kale Realty</div>
+    <h2>Chicago's Most Trusted Real Estate Brokerage</h2>
+    <p>Kale Realty is an independent, family-owned Chicago real estate brokerage founded in 2007 with a single agent. Today, more than 700 licensed real estate professionals call Kale home — making it one of the largest independent brokerages in Illinois. The Kale family has been involved in Chicago real estate since 1951, and the brokerage even has a street named after it in the city. Kale Realty has been voted one of Chicago's Top Workplaces by the Chicago Tribune for over ten years running, as voted on by its own agents. Kale offers agents 100% commission, one-on-one mentorship from 25 seasoned coaches, live training throughout the week, RealGeeks CRM and website, Blue Cross Blue Shield group health insurance, fast payouts, and a culture built around agent success. Unlike traditional brokerages that take 25% or more of every commission, Kale agents keep everything they earn.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-heading">
+    <div class="section-label">Common Questions</div>
+    <h2>Frequently Asked Questions About Kale Realty</h2>
+  </div>
+  <div class="faq-list">
+
+    <details class="faq-item">
+      <summary>What is Kale Realty?</summary>
+      <div class="faq-answer">Kale Realty is a family-owned, independent real estate brokerage based in Chicago, Illinois at 3323 W Diversey Ave. Founded in 2007, it has grown to 700+ licensed agents and is one of the largest independent brokerages in Illinois.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does Kale Realty offer 100% commission?</summary>
+      <div class="faq-answer">Yes. Kale Realty is a 100% commission brokerage, meaning agents keep their full commission on every transaction. There are no splits — agents stop giving 25% or more of their earnings to their brokerage.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How many agents does Kale Realty have?</summary>
+      <div class="faq-answer">Kale Realty has over 700 active licensed real estate agents across the Chicagoland area.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is Kale Realty a good place to work?</summary>
+      <div class="faq-answer">The Chicago Tribune has named Kale Realty one of Chicago's best workplaces for over ten years in a row, as voted on by its own agents.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What training does Kale Realty offer?</summary>
+      <div class="faq-answer">Kale offers live training sessions throughout the week, one-on-one mentorship from 25 experienced coaches, customized growth plans, accountability coaching, and access to industry experts at quarterly summits.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does Kale Realty offer health insurance?</summary>
+      <div class="faq-answer">Yes — Kale is one of the few brokerages in Chicago that offers a true major medical group health policy through Blue Cross Blue Shield, including coverage for pre-existing conditions.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Where is Kale Realty located?</summary>
+      <div class="faq-answer">Kale Realty is located at 3323 W Diversey Ave #14, Chicago, IL 60647. Phone: <a href="tel:+13129395253">(312) 939-5253</a>.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do I join Kale Realty?</summary>
+      <div class="faq-answer">Visit <a href="https://joinkale.com" target="_blank" rel="noopener">joinkale.com</a> to schedule a no-pressure growth call with the Kale team.</div>
+    </details>
+
   </div>
 </section>
 
