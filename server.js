@@ -13,6 +13,11 @@ let cacheAt      = 0;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.get('/sitemap.xml', (req, res) => {
+  res.setHeader('Content-Type', 'application/xml');
+  res.sendFile(path.join(__dirname, 'public', 'sitemap.xml'));
+});
+
 app.get('/api/reviews', async (req, res) => {
   try {
     if (reviewsCache && Date.now() - cacheAt < CACHE_TTL) {
