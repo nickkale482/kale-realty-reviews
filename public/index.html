@@ -350,6 +350,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-size: 0.88rem;
   }
 
+  .reviews-footer {
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+  .google-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 50px;
+    padding: 0.75rem 1.75rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  }
+  .google-all-link:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    transform: translateY(-1px);
+  }
+  .google-all-link .google-g { font-size: 1rem; }
+
   /* ── CTA ── */
   .cta-section {
     background: var(--green-dark);
@@ -536,6 +562,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="reviews-grid" id="reviews-grid">
     <div class="reviews-loading">Loading reviews&#8230;</div>
   </div>
+  <div class="reviews-footer">
+    <a class="google-all-link" href="https://g.page/r/kalerealtyreviews" target="_blank" rel="noopener">
+      <span class="google-g">G</span>
+      Read all <span id="all-reviews-count">699</span> reviews on Google
+    </a>
+  </div>
 </section>
 
 <!-- About -->
@@ -694,6 +726,8 @@ async function loadReviews() {
     if (ratingEl) ratingEl.textContent = data.rating?.toFixed(1) ?? '4.7';
     if (countEl)  countEl.textContent  = (data.totalRatings?.toLocaleString() ?? '699') + ' Google reviews';
     if (starsEl)  starsEl.innerHTML    = starsSVG(data.rating ?? 4.7, 22);
+    const allCount = document.getElementById('all-reviews-count');
+    if (allCount && data.totalRatings) allCount.textContent = data.totalRatings.toLocaleString();
 
     // Render cards
     if (!data.reviews?.length) {
