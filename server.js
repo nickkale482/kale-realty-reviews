@@ -29,8 +29,11 @@ app.get('/api/reviews', async (req, res) => {
     const data = await r.json();
 
     if (data.status !== 'OK') {
-      console.error('[reviews] Google API status:', data.status, data.error_message);
-      return res.status(502).json({ error: 'Google API error: ' + data.status });
+      console.error('[reviews] Google API status:', data.status, data.error_message || '');
+      const msg = data.error_message
+        ? `${data.status}: ${data.error_message}`
+        : data.status;
+      return res.status(502).json({ error: msg });
     }
 
     const result = data.result;
