@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="See what clients say about Kale Realty — Chicago's agent-first brokerage. 4.7 stars across 699 Google reviews.">
+<title>Kale Realty Reviews — Chicago Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark:  #0f3320;
+    --green-mid:   #1a4a2e;
+    --green-light: #2a6040;
+    --gold:        #c9a84c;
+    --gold-light:  #e8c96b;
+    --cream:       #faf8f3;
+    --cream-dark:  #f0ece4;
+    --text:        #1a1a1a;
+    --muted:       #5a5a5a;
+    --border:      #e0dbd0;
+    --radius:      12px;
+    --shadow:      0 2px 16px rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    background: var(--green-dark);
+    padding: 0.6rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .topbar-brand {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+  .topbar-brand span { color: var(--gold); }
+  .topbar-links { display: flex; gap: 1.5rem; }
+  .topbar-links a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .topbar-links a:hover { color: var(--gold); }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+    color: #fff;
+    padding: 5rem 2rem 4.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { position: relative; max-width: 680px; margin: 0 auto; }
+  .hero-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .rating-display {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 1.5rem 2.5rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(4px);
+  }
+  .rating-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: -2px;
+  }
+  .stars {
+    display: flex;
+    gap: 3px;
+  }
+  .star {
+    width: 22px;
+    height: 22px;
+    fill: var(--gold);
+  }
+  .rating-count {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.5px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.5px;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── Reviews section ── */
+  .reviews-section {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .section-heading {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .section-heading h2 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    color: var(--green-dark);
+    letter-spacing: -0.3px;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .review-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .review-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.12); transform: translateY(-2px); }
+
+  .review-header { display: flex; align-items: center; gap: 0.75rem; }
+  .review-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--cream-dark);
+    border: 2px solid var(--cream-dark);
+  }
+  .review-author-info { flex: 1; min-width: 0; }
+  .review-author {
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text);
+  }
+  .review-time {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+  .review-stars { display: flex; gap: 2px; margin-top: 0.1rem; }
+  .review-star { width: 14px; height: 14px; fill: var(--gold); }
+  .review-star.empty { fill: #ddd; }
+
+  .review-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--muted);
+    flex: 1;
+  }
+  .review-text.clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .review-expand {
+    background: none;
+    border: none;
+    color: var(--green-mid);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    font-family: inherit;
+  }
+  .review-expand:hover { text-decoration: underline; }
+
+  .google-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+    margin-top: auto;
+  }
+  .google-g {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4285F4, #34A853, #FBBC05, #EA4335);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Loading / error ── */
+  .reviews-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .reviews-error {
+    grid-column: 1 / -1;
+    background: #fff8f8;
+    border: 1px solid #fdd;
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    color: #c00;
+    font-size: 0.88rem;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--green-dark);
+    color: #fff;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .cta-inner { max-width: 600px; margin: 0 auto; }
+  .cta-section .section-label { color: var(--gold); margin-bottom: 0.75rem; }
+  .cta-section h2 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: -0.3px;
+  }
+  .cta-section p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cta-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .cta-sub {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── Footer ── */
+  footer {
+    background: #080f0a;
+    color: rgba(255,255,255,0.5);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .footer-divider { margin: 0.5rem auto; opacity: 0.2; border: none; border-top: 1px solid #fff; max-width: 200px; }
+
+  @media (max-width: 600px) {
+    .topbar { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .reviews-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-brand">Kale <span>Realty</span></div>
+  <nav class="topbar-links">
+    <a href="https://kalerealty.com" target="_blank" rel="noopener">kalerealty.com</a>
+    <a href="https://joinkale.com" target="_blank" rel="noopener">Join Kale</a>
+  </nav>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Google Reviews</div>
+    <h1>Chicago Agents Choose<br><em>Kale Realty</em></h1>
+
+    <div class="rating-display">
+      <div class="rating-number" id="hero-rating">4.7</div>
+      <div class="stars" id="hero-stars" aria-label="4.7 out of 5 stars">
+        <!-- Filled by JS -->
+      </div>
+      <div class="rating-count" id="hero-count">699 Google reviews</div>
+    </div>
+
+    <a href="https://joinkale.com" target="_blank" rel="noopener" class="hero-cta">
+      Join Kale Realty &rarr;
+    </a>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews-section">
+  <div class="section-heading">
+    <div class="section-label">What clients &amp; agents say</div>
+    <h2>Recent Google Reviews</h2>
+  </div>
+  <div class="reviews-grid" id="reviews-grid">
+    <div class="reviews-loading">Loading reviews&#8230;</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label">For Real Estate Agents</div>
+    <h2>Built for Agents Who<br>Want to Grow</h2>
+    <p>Kale Realty is Chicago's agent-first brokerage. No desk fees, no nonsense — just the tools, training, and culture to build a real career.</p>
+    <a href="https://joinkale.com" target="_blank" rel="noopener" class="cta-btn">Learn About Joining Kale</a>
+    <span class="cta-sub">joinkale.com</span>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <strong>Kale Realty</strong><br>
+  3323 W Diversey Ave #14, Chicago IL 60647<br>
+  <hr class="footer-divider">
+  <a href="https://kalerealty.com" target="_blank" rel="noopener">kalerealty.com</a>
+  &nbsp;&bull;&nbsp;
+  <a href="https://joinkale.com" target="_blank" rel="noopener">joinkale.com</a>
+  &nbsp;&bull;&nbsp;
+  <a href="https://www.google.com/maps/place/?q=place_id:ChIJxYcypO0sDogR3HgPtrIRwZ0" target="_blank" rel="noopener">View on Google Maps</a>
+</footer>
+
+<script>
+function starsSVG(rating, size) {
+  let html = '';
+  for (let i = 1; i <= 5; i++) {
+    const filled = i <= Math.round(rating);
+    html += `<svg class="${filled ? 'star' : 'review-star' + (filled ? '' : ' empty')}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? 'var(--gold)' : '#ddd'}">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>`;
+  }
+  return html;
+}
+
+function reviewStars(rating) {
+  let html = '';
+  for (let i = 1; i <= 5; i++) {
+    html += `<svg class="review-star${i <= rating ? '' : ' empty'}" width="14" height="14" viewBox="0 0 24 24" fill="${i <= rating ? 'var(--gold)' : '#ddd'}">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>`;
+  }
+  return html;
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderReviewCard(rv, idx) {
+  const LIMIT = 300;
+  const long = (rv.text || '').length > LIMIT;
+  const short = long ? rv.text.slice(0, LIMIT).trimEnd() + '…' : rv.text;
+
+  return `
+    <article class="review-card">
+      <div class="review-header">
+        <img class="review-avatar" src="${esc(rv.authorPhoto)}" alt="${esc(rv.author)}"
+             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'44\\' height=\\'44\\' viewBox=\\'0 0 44 44\\'%3E%3Crect width=\\'44\\' height=\\'44\\' fill=\\'%23e0dbd0\\' rx=\\'22\\'/%3E%3Ctext x=\\'50%25\\' y=\\'55%25\\' text-anchor=\\'middle\\' dominant-baseline=\\'middle\\' font-size=\\'18\\' fill=\\'%23999\\' font-family=\\'sans-serif\\'%3E${esc(rv.author ? rv.author[0].toUpperCase() : '?')}%3C/text%3E%3C/svg%3E'">
+        <div class="review-author-info">
+          <div class="review-author">${esc(rv.author)}</div>
+          <div class="review-stars">${reviewStars(rv.rating)}</div>
+          <div class="review-time">${esc(rv.timeAgo)}</div>
+        </div>
+      </div>
+      <p class="review-text${long ? ' clamped' : ''}" id="rv-text-${idx}">${esc(rv.text)}</p>
+      ${long ? `<button class="review-expand" onclick="expandReview(${idx})">Read more</button>` : ''}
+      <div class="google-badge">
+        <span class="google-g">G</span>
+        Posted on Google
+      </div>
+    </article>`;
+}
+
+function expandReview(idx) {
+  const el = document.getElementById('rv-text-' + idx);
+  const btn = el.nextElementSibling;
+  if (el) el.classList.remove('clamped');
+  if (btn) btn.remove();
+}
+
+async function loadReviews() {
+  const grid = document.getElementById('reviews-grid');
+  try {
+    const r = await fetch('/api/reviews');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    if (data.error) throw new Error(data.error);
+
+    // Update hero
+    const ratingEl = document.getElementById('hero-rating');
+    const countEl  = document.getElementById('hero-count');
+    const starsEl  = document.getElementById('hero-stars');
+    if (ratingEl) ratingEl.textContent = data.rating?.toFixed(1) ?? '4.7';
+    if (countEl)  countEl.textContent  = (data.totalRatings?.toLocaleString() ?? '699') + ' Google reviews';
+    if (starsEl)  starsEl.innerHTML    = starsSVG(data.rating ?? 4.7, 22);
+
+    // Render cards
+    if (!data.reviews?.length) {
+      grid.innerHTML = '<div class="reviews-loading">No reviews returned by Google — check API key and quota.</div>';
+      return;
+    }
+    grid.innerHTML = data.reviews.map((rv, i) => renderReviewCard(rv, i)).join('');
+  } catch(err) {
+    grid.innerHTML = `<div class="reviews-error">Could not load reviews: ${esc(err.message)}</div>`;
+  }
+}
+
+// Seed hero stars immediately with default 4.7 while API loads
+document.getElementById('hero-stars').innerHTML = starsSVG(4.7, 22);
+
+loadReviews();
+</script>
+</body>
+</html>
